@@ -1,0 +1,68 @@
+:root { font:16px/1.65 system-ui,"Yu Gothic UI",sans-serif; color:#182f48; background:#f6f6ef; --green:#126d5d; --rule:#aebcc3 }
+* { box-sizing:border-box }
+body,h1,p,h2 { margin:0 }
+button,input { font:inherit; color:inherit; border:1px solid #b7c4c4; background:#fff; border-radius:7px; padding:8px 12px; min-width:0 }
+button { font-size:14px; font-weight:600; white-space:nowrap; cursor:pointer; touch-action:manipulation }
+button:disabled { opacity:.44; cursor:default }
+button:enabled:not(.cell):hover { border-color:var(--green); box-shadow:inset 0 0 0 1px var(--green) }
+button:focus-visible,input:focus-visible { outline:3px solid #d88312; outline-offset:2px }
+button[aria-pressed=true],#generate,#resume,#apply,#next { color:#fff; background:var(--green); border-color:var(--green) }
+main { width:min(94%,864px); margin:clamp(12px,4vh,54px) auto }
+header,h1,.top,.row,.seed,.option { display:flex; align-items:center; gap:10px }
+h1 { margin-right:auto; font-size:clamp(18px,3vw,26px); gap:8px }
+h1 span { font-size:.7em; color:var(--green); font-weight:600 }
+h1 svg { width:1.25em }
+#timer { font:600 21px/1.3 ui-monospace,monospace; font-variant-numeric:tabular-nums }
+header { border-bottom:2px solid #233953; padding-bottom:12px }
+.top { margin:16px 0 }
+#level { color:var(--green) }
+#progress { margin-right:auto; color:#40596a; font-size:.92rem }
+.game { display:grid; grid-template-columns:1.55fr 1fr; gap:clamp(20px,3vw,40px); align-items:start }
+.board { position:relative; container-type:inline-size }
+#sudoku-grid { display:grid; grid-template-columns:repeat(9,1fr); grid-template-rows:repeat(9,1fr); aspect-ratio:1; border:3px solid #20364e; background:white }
+.cell { position:relative; border:none; border-radius:0; border-right:1px solid var(--rule); border-bottom:1px solid var(--rule); padding:0; color:#116cb5; font:500 6.6cqw/1 Arial,sans-serif; touch-action:manipulation }
+.cell:nth-child(3n) { border-right:2px solid #20364e }
+.cell:nth-child(9n) { border-right:0 }
+.cell:nth-child(n+19):nth-child(-n+27),.cell:nth-child(n+46):nth-child(-n+54) { border-bottom:2px solid #20364e }
+.cell:nth-child(n+73) { border-bottom:0 }
+.cell.fixed { font-weight:700; color:#182f48 }
+.cell.peer { background:#edf5f4 }
+.cell.same { background:#bfe9dc }
+.cell.selected { background:#ffebba; box-shadow:inset 0 0 0 2px #ce8216 }
+.cell:focus-visible { z-index:1; outline-offset:-3px }
+.cell.error,.cell.conflict { color:#aa2535; box-shadow:inset 0 0 0 2px #cf3349 }
+.cell.conflict.selected,.cell.error.selected { background:#ffceaf }
+.cell.notes { display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,1fr); place-items:center; color:#14635d; font-size:2.9cqw; font-weight:600 }
+#cover:not([hidden]) { position:absolute; inset:0; display:grid; place-content:center; justify-items:center; gap:18px; background:#e9f1ec; border:3px solid #20364e }
+section { display:grid; gap:14px; min-width:0 }
+.row { gap:7px }
+.row button { flex:1; padding-inline:4px }
+#number-pad { display:grid; grid-template-columns:repeat(3,1fr); gap:7px }
+.number { display:grid; justify-items:center; font:600 26px/1.1 Arial,sans-serif; color:var(--green); padding:8px 1px; border-color:#bad0c9; border-bottom-width:3px }
+.number small { font:500 12px/1.2 system-ui; color:#496e64 }
+.number.complete { background:#edf1ec; color:#627b77; border-bottom-width:1px }
+.feedback { font-size:.93rem; background:#e4eee7; border-left:4px solid var(--green); padding:12px 14px; min-height:72px; overflow-wrap:anywhere }
+#apply { margin-top:8px }
+.option,details,#save-error { font-size:.88rem; color:#40596a }
+.option input { width:17px; height:17px; accent-color:var(--green) }
+.seed { border-top:1px solid #bac9ca; padding:16px 0; margin-top:20px; font-size:.9rem }
+.seed input { flex:1; font:16px/1.5 monospace }
+summary { cursor:pointer }
+details p,dialog p { margin:12px 0 }
+dialog { border:1px solid var(--rule); width:min(400px,94vw); color:inherit; border-radius:12px; padding:22px; overflow-wrap:anywhere }
+dialog::backdrop { background:#122e43a6 }
+dialog .row { margin:16px 0 }
+@media(max-width:760px) {
+  main { width:min(96%,510px); margin-top:10px }
+  header { gap:6px; padding-bottom:8px }
+  h1 { gap:4px }
+  button { padding:7px 8px; font-size:13px }
+  #timer { font-size:17px }
+  .top { margin:8px 0 }
+  .game { grid-template-columns:1fr; gap:10px }
+  section { gap:8px }
+  #number-pad { grid-template-columns:repeat(9,1fr); gap:3px }
+  .number { font-size:22px; padding:6px 0 }
+  .feedback { min-height:0; padding:8px; font-size:14px }
+  .seed { margin-top:9px; gap:5px; padding:10px 0 }
+}
